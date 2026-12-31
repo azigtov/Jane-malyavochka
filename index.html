@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мяловочка, с Новым годом!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;font-family:system-ui,sans-serif;text-align:center;color:#fff;background:radial-gradient(circle at top,#356657,#102d2b 68%,#091b20);overflow:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:34px 34px;opacity:.65;animation:snow 12s linear infinite}@keyframes snow{to{background-position:0 340px}}
+.card{position:relative;width:min(92vw,390px);padding:28px 20px;border-radius:26px;background:#ffffff19;border:1px solid #ffffff44;box-shadow:0 20px 60px #0005;backdrop-filter:blur(8px)}
+h1{margin:0 0 5px;font-size:clamp(27px,8vw,37px)}.sub{color:#d7eee4;margin:12px 0 22px}
+.wrap{width:218px;height:218px;margin:0 auto 24px;position:relative}.wheel{height:100%;width:100%;border-radius:50%;display:grid;place-items:center;border:9px solid #f6d77a;outline:5px solid #9a6332;background:conic-gradient(#e85d5d 0 60deg,#f3bd55 60deg 120deg,#4caa83 120deg 180deg,#e85d5d 180deg 240deg,#f3bd55 240deg 300deg,#4caa83 300deg);box-shadow:inset 0 0 0 5px #fff5,0 8px 22px #0005;transition:transform 3s cubic-bezier(.12,.75,.12,1)}.wheel span{font-size:62px}.pointer{position:absolute;z-index:2;top:-14px;left:50%;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:25px solid white;filter:drop-shadow(0 2px 2px #0006)}
+button{position:relative;z-index:5;display:inline-block;border:0;border-radius:999px;padding:15px 32px;font-size:18px;font-weight:800;color:#55340f;background:linear-gradient(#ffe69a,#f3b84e);box-shadow:0 5px 0 #b8792b;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.7;cursor:wait}#result{min-height:65px;margin-top:20px;font-size:19px;font-weight:700}.gift{display:block;font-size:42px;margin-top:4px}.tiny{font-size:12px;color:#c4ded4;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="card">
+<h1>Мяловочка,</h1><h1>с Новым годом! 🎄</h1>
+<p class="sub">Крути колёсико — тебя ждёт сюрприз!</p>
+<div class="wrap"><div class="pointer"></div><div class="wheel" id="wheel"><span>🎁</span></div></div>
+<button id="spin" type="button">Крутить! ✨</button>
+<div id="result" aria-live="polite">Ну что, готова узнать подарок?</div>
+<div class="tiny">Пусть новый год будет волшебным 💚</div>
+</main>
+<script>
+(function(){
+ const wheel=document.getElementById('wheel');
+ const button=document.getElementById('spin');
+ const result=document.getElementById('result');
+ let turns=0, busy=false;
+ function spin(){
+   if(busy)return;
+   busy=true; button.disabled=true;
+   result.textContent='Колёсико крутится… 🎄';
+   turns+=1;
+   wheel.style.transform='rotate('+(turns*1800+330)+'deg)';
+   window.setTimeout(function(){
+     result.innerHTML='Твой подарок — очки! <span class="gift">👓🎀</span>';
+     button.disabled=false;busy=false;
+   },3100);
+ }
+ button.addEventListener('click',spin);
+ button.addEventListener('touchend',function(e){e.preventDefault();spin();},{passive:false});
+})();
+</script>
+</body></html>
